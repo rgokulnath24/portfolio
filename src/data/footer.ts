@@ -1,18 +1,23 @@
 export const footerData = {
-  name: "Gokulnath",
+  name: "Gokulnath R",
 
-  description: "Full Stack Developer building modern digital products.",
+  description:
+    "Frontend Developer building responsive web applications with React, Next.js and TypeScript.",
 
   socialLinks: [
     {
-      label: "GitHub",
-      href: "https://github.com/yourusername",
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/in/gokulnath-webdev",
     },
     {
-      label: "LinkedIn",
-      href: "https://linkedin.com/in/yourusername",
+      label: "GitHub",
+      href: "https://github.com/rgokulnath24",
+    },
+    {
+      label: "Resume",
+      href: "/Gokulnath_R.pdf",
     },
   ],
 
-  copyright: "© 2026 Gokulnath. All rights reserved.",
+  copyright: `© ${new Date().getFullYear()} Gokulnath R. All rights reserved.`,
 };

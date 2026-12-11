@@ -79,3 +79,17 @@ textarea,
 select {
   font: inherit;
 }
+html {
+  scroll-behavior: smooth;
+}
+
+/* Keeps section titles clear of the fixed navbar when jumping to #anchors */
+section[id] {
+  scroll-margin-top: 6rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

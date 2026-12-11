@@ -1,54 +1,77 @@
 export const heroData = {
-  eyebrow: "Full Stack Developer",
+  eyebrow: "Frontend Developer | 3+ Years Experience",
 
-  title: "I build digital products",
+  title: "Building Modern Web Experiences.",
 
-  highlight: "that feel good to use.",
+  highlight: "Turning Ideas Into Applications.",
 
   description:
-    "Frontend-focused developer building modern web applications with Next.js, React, TypeScript and modern web technologies.",
+    "I'm Gokulnath, a Frontend Developer specializing in React.js, Next.js and TypeScript. I build responsive, user-focused applications, with hands-on experience in a production real-estate platform, role-based dashboards, REST API integration and reusable UI components.",
+
+  highlights: [
+    "3+ Years of Web Development",
+    "1+ Year of Production React & Next.js",
+    "6 Client Applications Delivered",
+  ],
 
   actions: [
     {
-      label: "View my work",
+      label: "Explore My Work",
       href: "#work",
       variant: "primary",
     },
     {
-      label: "Let's talk",
-      href: "#contact",
+      label: "Download Resume",
+      href: "/Gokulnath_R.pdf",
+      download: true,
       variant: "secondary",
     },
   ],
-  developmentDots:[1, 2, 3],
 
   status: {
-    label: "Currently building digital products",
-    type: "active",
+    label: "Open to Frontend Developer Opportunities",
   },
+
+  socials: [
+    {
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/in/gokulnath-webdev",
+    },
+    {
+      label: "GitHub",
+      href: "https://github.com/rgokulnath24",
+    },
+    {
+      label: "Email",
+      href: "mailto:rgokulnath24@gmail.com",
+    },
+  ],
+
+  developmentDots: ["one", "two", "three"],
 
   code: {
     filename: "developer.ts",
 
-    comment: "// developer profile",
+    comment: "// Turning ideas into production-ready applications",
 
     properties: [
-      {
-        key: "name",
-        value: "Gokulnath",
-      },
-      {
-        key: "role",
-        value: "Full Stack Developer",
-      },
-      {
-        key: "focus",
-        value: "Product Development",
-      },
+      { key: "name", value: "Gokulnath R" },
+      { key: "role", value: "Frontend Developer" },
+      { key: "experience", value: "3+ Years" },
+      { key: "specialization", value: "React & Next.js" },
+      { key: "industry", value: "Real Estate Technology" },
+      { key: "location", value: "Chennai, India" },
     ],
 
-    stack: ["Next.js", "React", "TypeScript"],
+    stack: [
+      "React.js",
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "REST APIs",
+      "PHP & MySQL",
+    ],
 
-    status: "Building",
+    status: "Building production web applications",
   },
 };

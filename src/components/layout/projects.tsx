@@ -1,248 +1,216 @@
-import Image from "next/image";
-import { ArrowUpRight, ExternalLink } from "lucide-react";
-import { projectsData } from "@/src/data/projects";
+import { ArrowUpRight } from "lucide-react";
+
+import { projectsData, type Project } from "@/src/data/projects";
+
+function Tags({ items }: { items: string[] }) {
+  return (
+    <ul className="flex flex-wrap gap-2" aria-label="Technologies used">
+      {items.map((technology) => (
+        <li
+          key={technology}
+          className="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-xs font-medium text-[var(--muted)]"
+        >
+          {technology}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Highlights({ items }: { items: string[] }) {
+  return (
+    <ul className="space-y-2.5">
+      {items.map((point) => (
+        <li
+          key={point}
+          className="flex gap-3 text-sm leading-6 text-[var(--muted)]"
+        >
+          <span
+            aria-hidden="true"
+            className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]/70"
+          />
+          <span>{point}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function ProjectLinks({ project }: { project: Project }) {
+  if (project.links.length === 0) {
+    return (
+      <p className="text-xs text-[var(--muted)]">
+        Private company project (no public link)
+      </p>
+    );
+  }
+
+  return (
+    <div className="flex flex-wrap gap-x-6 gap-y-2">
+      {project.links.map((link) => (
+        <a
+          key={link.label}
+          href={link.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-[44px] items-center gap-1.5 rounded text-sm font-medium text-[var(--foreground)] transition-colors hover:text-[var(--accent-light)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-light)]"
+        >
+          {link.label}
+          <span className="sr-only">
+            {" "}
+            for {project.title} (opens in a new tab)
+          </span>
+          <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+        </a>
+      ))}
+    </div>
+  );
+}
+
+function Meta({ project, index }: { project: Project; index: number }) {
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex items-center gap-3">
+        <span
+          aria-hidden="true"
+          className="font-mono text-sm text-[var(--accent-light)]"
+        >
+          {String(index + 1).padStart(2, "0")}
+        </span>
+        <span className="text-xs font-medium uppercase tracking-[0.16em] text-[var(--accent-light)]">
+          {project.category}
+        </span>
+      </div>
+
+      {project.year && (
+        <span className="font-mono text-xs text-[var(--muted)]">
+          {project.year}
+        </span>
+      )}
+    </div>
+  );
+}
 
 export function Projects() {
-  const [featuredProject, ...otherProjects] = projectsData;
+  const [featured, ...others] = projectsData;
 
   return (
     <section
       id="work"
-      className="border-t border-[var(--border)] py-24 sm:py-32"
+      aria-labelledby="work-heading"
+      className="border-t border-[var(--border)] py-20 sm:py-28 lg:py-32"
     >
       <div className="mx-auto max-w-6xl px-6">
-
-        {/* Section Header */}
-        <div className="mb-16 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        {/* Header */}
+        <div className="mb-12 flex flex-col justify-between gap-6 sm:mb-16 lg:flex-row lg:items-end">
           <div>
             <p className="text-sm font-medium uppercase tracking-[0.2em] text-[var(--accent-light)]">
               Selected Work
             </p>
 
-            <h2 className="mt-5 max-w-2xl text-3xl font-semibold tracking-tight text-[var(--foreground)] sm:text-4xl lg:text-5xl">
+            <h2
+              id="work-heading"
+              className="mt-5 max-w-2xl text-3xl font-semibold tracking-tight text-[var(--foreground)] sm:text-4xl lg:text-5xl"
+            >
               Projects built with purpose.
             </h2>
           </div>
 
           <p className="max-w-md text-sm leading-7 text-[var(--muted)]">
-            A selection of products and applications I've designed and
+            A selection of products and applications I&apos;ve designed and
             developed across frontend and full-stack development.
           </p>
         </div>
 
-        {/* Featured Project */}
-        {featuredProject && (
-          <article className="group overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--card)] transition-all duration-500 hover:border-[var(--accent)]/30">
+        <div className="grid gap-6 md:grid-cols-2">
+          {/* Featured project */}
+          {featured && (
+            <article className="group relative overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--card)] p-6 transition-colors duration-300 hover:border-[var(--accent)]/30 sm:p-10 md:col-span-2">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[var(--accent)]/5 blur-3xl"
+              />
 
-            <div className="grid lg:grid-cols-[1.25fr_0.75fr]">
+              <div className="relative grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
+                <div className="flex flex-col">
+                  <Meta project={featured} index={0} />
 
-              {/* Project Screenshot */}
-              <div className="relative min-h-[360px] overflow-hidden bg-[var(--surface)] sm:min-h-[500px]">
+                  <h3 className="mt-6 text-3xl font-semibold tracking-tight text-[var(--foreground)] sm:text-4xl">
+                    {featured.title}
+                  </h3>
 
-                {featuredProject.image ? (
-                  <Image
-                    src={featuredProject.image}
-                    alt={featuredProject.title}
-                    fill
-                    className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
-                  />
-                ) : (
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <span className="text-8xl font-semibold text-[var(--border)]">
-                      01
-                    </span>
+                  <p className="mt-4 text-sm leading-7 text-[var(--muted)] sm:text-base">
+                    {featured.description}
+                  </p>
+
+                  <div className="mt-6">
+                    <Highlights items={featured.highlights} />
+                  </div>
+
+                  <div className="mt-8">
+                    <Tags items={featured.technologies} />
+                  </div>
+
+                  <div className="mt-6 border-t border-[var(--border)] pt-3">
+                    <ProjectLinks project={featured} />
+                  </div>
+                </div>
+
+                {featured.problem && featured.solution && (
+                  <div className="space-y-4 self-start">
+                    <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+                      <p className="text-[11px] font-medium uppercase tracking-[0.15em] text-[var(--muted)]">
+                        Challenge
+                      </p>
+                      <p className="mt-2 text-sm leading-6 text-[var(--foreground)]">
+                        {featured.problem}
+                      </p>
+                    </div>
+
+                    <div className="rounded-2xl border border-[var(--accent)]/20 bg-[var(--surface)] p-5">
+                      <p className="text-[11px] font-medium uppercase tracking-[0.15em] text-[var(--accent-light)]">
+                        Solution
+                      </p>
+                      <p className="mt-2 text-sm leading-6 text-[var(--foreground)]">
+                        {featured.solution}
+                      </p>
+                    </div>
                   </div>
                 )}
+              </div>
+            </article>
+          )}
 
-                {/* Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
+          {/* Other projects */}
+          {others.map((project, i) => (
+            <article
+              key={project.title}
+              className="group flex flex-col rounded-3xl border border-[var(--border)] bg-[var(--card)] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--accent)]/30 motion-reduce:hover:translate-y-0 sm:p-8"
+            >
+              <Meta project={project} index={i + 1} />
 
-                {/* Project Number */}
-                <div className="absolute left-6 top-6">
-                  <span className="rounded-full border border-white/10 bg-black/30 px-3 py-1.5 font-mono text-xs text-white/70 backdrop-blur-md">
-                    01
-                  </span>
-                </div>
+              <h3 className="mt-6 text-2xl font-semibold tracking-tight text-[var(--foreground)]">
+                {project.title}
+              </h3>
+
+              <p className="mt-3 text-sm leading-6 text-[var(--muted)]">
+                {project.description}
+              </p>
+
+              <div className="mt-5">
+                <Highlights items={project.highlights} />
               </div>
 
-              {/* Project Information */}
-              <div className="flex flex-col justify-between p-7 sm:p-10">
-
-                <div>
-
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-medium uppercase tracking-[0.18em] text-[var(--accent-light)]">
-                      {featuredProject.category}
-                    </span>
-
-                    <span className="font-mono text-xs text-[var(--subtle)]">
-                      {featuredProject.year}
-                    </span>
-                  </div>
-
-                  <h3 className="mt-7 text-3xl font-semibold tracking-tight text-[var(--foreground)] sm:text-4xl">
-                    {featuredProject.title}
-                  </h3>
-
-                  <p className="mt-5 text-sm leading-7 text-[var(--muted)] sm:text-base">
-                    {featuredProject.description}
-                  </p>
-
-                  {/* Case Study */}
-                  {featuredProject.problem && (
-                    <div className="mt-8 border-t border-[var(--border)] pt-7">
-
-                      <div className="grid gap-6 sm:grid-cols-2">
-
-                        <div>
-                          <p className="text-[11px] font-medium uppercase tracking-[0.15em] text-[var(--subtle)]">
-                            Challenge
-                          </p>
-
-                          <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
-                            {featuredProject.problem}
-                          </p>
-                        </div>
-
-                        <div>
-                          <p className="text-[11px] font-medium uppercase tracking-[0.15em] text-[var(--subtle)]">
-                            Solution
-                          </p>
-
-                          <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
-                            {featuredProject.solution}
-                          </p>
-                        </div>
-
-                      </div>
-                    </div>
-                  )}
-                </div>
-
-                {/* Bottom */}
-                <div className="mt-10">
-
-                  {/* Technologies */}
-                  <div className="flex flex-wrap gap-2">
-                    {featuredProject.technologies.map((technology) => (
-                      <span
-                        key={technology}
-                        className="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--muted)]"
-                      >
-                        {technology}
-                      </span>
-                    ))}
-                  </div>
-
-                  {/* CTA */}
-                  <div className="mt-8 border-t border-[var(--border)] pt-6">
-                    <a
-                      href={featuredProject.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 text-sm font-medium text-[var(--foreground)] transition-colors hover:text-[var(--accent-light)]"
-                    >
-                      View case study
-
-                      <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                    </a>
-                  </div>
-
-                </div>
+              <div className="mt-6">
+                <Tags items={project.technologies} />
               </div>
-            </div>
-          </article>
-        )}
 
-        {/* Other Projects */}
-        {otherProjects.length > 0 && (
-          <div className="mt-8 grid gap-8 md:grid-cols-2">
-
-            {otherProjects.map((project, index) => (
-              <article
-                key={project.title}
-                className="group overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--card)] transition-all duration-500 hover:-translate-y-1 hover:border-[var(--accent)]/30"
-              >
-
-                {/* Screenshot */}
-                <div className="relative aspect-[16/10] overflow-hidden bg-[var(--surface)]">
-
-                  {project.image ? (
-                    <Image
-                      src={project.image}
-                      alt={project.title}
-                      fill
-                      className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
-                    />
-                  ) : (
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <span className="text-7xl font-semibold text-[var(--border)]">
-                        0{index + 2}
-                      </span>
-                    </div>
-                  )}
-
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
-
-                  <div className="absolute left-5 top-5">
-                    <span className="rounded-full border border-white/10 bg-black/30 px-3 py-1.5 font-mono text-xs text-white/70 backdrop-blur-md">
-                      0{index + 2}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Content */}
-                <div className="p-6 sm:p-7">
-
-                  <div className="flex items-center justify-between gap-4">
-                    <span className="text-xs font-medium uppercase tracking-[0.16em] text-[var(--accent-light)]">
-                      {project.category}
-                    </span>
-
-                    <span className="font-mono text-xs text-[var(--subtle)]">
-                      {project.year}
-                    </span>
-                  </div>
-
-                  <h3 className="mt-4 text-2xl font-semibold tracking-tight text-[var(--foreground)]">
-                    {project.title}
-                  </h3>
-
-                  <p className="mt-3 text-sm leading-6 text-[var(--muted)]">
-                    {project.description}
-                  </p>
-
-                  {/* Technologies */}
-                  <div className="mt-6 flex flex-wrap gap-2">
-                    {project.technologies.map((technology) => (
-                      <span
-                        key={technology}
-                        className="rounded-lg border border-[var(--border)] px-2.5 py-1 text-xs text-[var(--muted)]"
-                      >
-                        {technology}
-                      </span>
-                    ))}
-                  </div>
-
-                  {/* Link */}
-                  <div className="mt-7 border-t border-[var(--border)] pt-5">
-                    <a
-                      href={project.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 text-sm font-medium text-[var(--foreground)] transition-colors hover:text-[var(--accent-light)]"
-                    >
-                      View project
-                      <ExternalLink className="h-3.5 w-3.5" />
-                    </a>
-                  </div>
-
-                </div>
-              </article>
-            ))}
-
-          </div>
-        )}
+              <div className="mt-auto border-t border-[var(--border)] pt-3 sm:mt-6">
+                <ProjectLinks project={project} />
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );

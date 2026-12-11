@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+
 import { Inter } from "next/font/google";
 
 import "./globals.css";
@@ -10,10 +11,22 @@ const inter = Inter({
 });
 
 
+
 export const metadata: Metadata = {
-  title: "Gokulnath — Software Developer",
+  title: "Gokulnath R | Frontend Developer (React, Next.js, TypeScript)",
   description:
-    "Software developer designing and building modern digital experiences.",
+    "Frontend Developer with 3+ years of experience building responsive web apps with React.js, Next.js, TypeScript and Tailwind CSS. Based in Chennai, India.",
+  openGraph: {
+    title: "Gokulnath R | Frontend Developer",
+    description:
+      "React, Next.js and TypeScript developer building production real-estate and business web applications.",
+    type: "website",
+  },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
