@@ -24,7 +24,7 @@
      Borders
      ================================ */
 
-  --border: #263525;
+  --border: #262b36;
   --border-hover: #343a48;
 
   /* ================================
@@ -59,8 +59,12 @@
 html {
   scroll-behavior: smooth;
 }
+
 body {
   margin: 0;
+  max-width: 100%;
+  /* Safety net: never allow sideways scrolling on mobile */
+  overflow-x: clip;
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-inter), sans-serif;
@@ -78,9 +82,6 @@ input,
 textarea,
 select {
   font: inherit;
-}
-html {
-  scroll-behavior: smooth;
 }
 
 /* Keeps section titles clear of the fixed navbar when jumping to #anchors */

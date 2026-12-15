@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
+import Image from "next/image";
 
 import { navItems } from "@/src/data/navbarItems";
 
@@ -12,6 +13,9 @@ export function Navbar() {
   useEffect(() => {
     if (!open) return;
 
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
     };
@@ -19,6 +23,7 @@ export function Navbar() {
     window.addEventListener("keydown", onKey);
     return () => {
       window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = previousOverflow;
     };
   }, [open]);
 
@@ -28,9 +33,18 @@ export function Navbar() {
         <div className="flex h-16 items-center justify-between rounded-2xl border border-[var(--border)] bg-[var(--background)]/80 px-5 shadow-lg shadow-black/5 backdrop-blur-xl sm:px-6">
           <a
             href="#home"
-            className="inline-block text-sm font-semibold tracking-tight text-[var(--foreground)] transition-all duration-200 hover:-translate-y-0.5 hover:text-[var(--accent-light)]"
+            aria-label="Gokulnath R, home"
+            className="inline-flex items-center gap-2.5 text-sm font-semibold tracking-tight text-[var(--foreground)] transition-all duration-200 hover:-translate-y-0.5 hover:text-[var(--accent-light)]"
           >
-            GOKULNATH
+            <Image
+              src="/logo-nav-dark.png"
+              alt=""
+              width={400}
+              height={199}
+              priority
+              className="h-7 w-auto"
+            />
+            <span className="hidden sm:inline">GOKULNATH</span>
           </a>
 
           {/* Desktop links */}
@@ -74,7 +88,7 @@ export function Navbar() {
           <nav
             id="mobile-menu"
             aria-label="Mobile"
-            className="mt-2 rounded-2xl border border-[var(--border)] bg-[var(--background)]/95 p-2 shadow-lg shadow-black/10 backdrop-blur-xl md:hidden"
+            className="mt-2 max-h-[calc(100svh-6rem)] overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--background)]/95 p-2 shadow-lg shadow-black/10 backdrop-blur-xl md:hidden"
           >
             {navItems.map((item) => (
               <a

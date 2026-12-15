@@ -29,7 +29,7 @@ function Highlights({ items }: { items: string[] }) {
             aria-hidden="true"
             className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]/70"
           />
-          <span>{point}</span>
+          <span className="min-w-0 break-words">{point}</span>
         </li>
       ))}
     </ul>
@@ -103,14 +103,14 @@ export function Projects() {
       <div className="mx-auto max-w-6xl px-6">
         {/* Header */}
         <div className="mb-12 flex flex-col justify-between gap-6 sm:mb-16 lg:flex-row lg:items-end">
-          <div>
+          <div className="min-w-0">
             <p className="text-sm font-medium uppercase tracking-[0.2em] text-[var(--accent-light)]">
               Selected Work
             </p>
 
             <h2
               id="work-heading"
-              className="mt-5 max-w-2xl text-3xl font-semibold tracking-tight text-[var(--foreground)] sm:text-4xl lg:text-5xl"
+              className="mt-5 max-w-2xl break-words text-3xl font-semibold tracking-tight text-[var(--foreground)] sm:text-4xl lg:text-5xl"
             >
               Projects built with purpose.
             </h2>
@@ -122,20 +122,20 @@ export function Projects() {
           </p>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {/* Featured project */}
           {featured && (
-            <article className="group relative overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--card)] p-6 transition-colors duration-300 hover:border-[var(--accent)]/30 sm:p-10 md:col-span-2">
+            <article className="group relative min-w-0 overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--card)] p-6 transition-colors duration-300 hover:border-[var(--accent)]/30 sm:p-10 md:col-span-2">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[var(--accent)]/5 blur-3xl"
               />
 
-              <div className="relative grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
-                <div className="flex flex-col">
+              <div className="relative grid grid-cols-1 gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
+                <div className="flex min-w-0 flex-col">
                   <Meta project={featured} index={0} />
 
-                  <h3 className="mt-6 text-3xl font-semibold tracking-tight text-[var(--foreground)] sm:text-4xl">
+                  <h3 className="mt-6 break-words text-3xl font-semibold tracking-tight text-[var(--foreground)] sm:text-4xl">
                     {featured.title}
                   </h3>
 
@@ -157,7 +157,7 @@ export function Projects() {
                 </div>
 
                 {featured.problem && featured.solution && (
-                  <div className="space-y-4 self-start">
+                  <div className="min-w-0 space-y-4 self-start">
                     <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
                       <p className="text-[11px] font-medium uppercase tracking-[0.15em] text-[var(--muted)]">
                         Challenge
@@ -185,11 +185,11 @@ export function Projects() {
           {others.map((project, i) => (
             <article
               key={project.title}
-              className="group flex flex-col rounded-3xl border border-[var(--border)] bg-[var(--card)] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--accent)]/30 motion-reduce:hover:translate-y-0 sm:p-8"
+              className="group flex min-w-0 flex-col rounded-3xl border border-[var(--border)] bg-[var(--card)] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--accent)]/30 motion-reduce:hover:translate-y-0 sm:p-8"
             >
               <Meta project={project} index={i + 1} />
 
-              <h3 className="mt-6 text-2xl font-semibold tracking-tight text-[var(--foreground)]">
+              <h3 className="mt-6 break-words text-2xl font-semibold tracking-tight text-[var(--foreground)]">
                 {project.title}
               </h3>
 

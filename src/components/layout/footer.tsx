@@ -1,5 +1,6 @@
 import { ArrowUpRight, ArrowUp } from "lucide-react";
 import { footerData } from "@/src/data/footer";
+import Image from "next/image";
 
 export function Footer() {
   return (
@@ -14,8 +15,16 @@ export function Footer() {
           <div>
             <a
               href="#"
-              className="group inline-flex items-center text-sm font-semibold tracking-tight text-[var(--foreground)]"
+              aria-label="Gokulnath R, back to top"
+              className="group inline-flex items-center gap-2.5 text-sm font-semibold tracking-tight text-[var(--foreground)]"
             >
+              <Image
+                src="/logo-nav-dark.png"
+                alt=""
+                width={400}
+                height={199}
+                className="h-6 w-auto"
+              />
               {footerData.name}
               <span className="text-[var(--accent)] transition-colors group-hover:text-[var(--accent-light)]">
                 .

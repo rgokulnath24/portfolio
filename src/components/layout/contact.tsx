@@ -11,9 +11,9 @@ export function Contact() {
       className="border-t border-[var(--border)] py-20 sm:py-28 lg:py-32"
     >
       <div className="mx-auto max-w-6xl px-6">
-        <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-24">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-24">
           {/* Main CTA */}
-          <div>
+          <div className="min-w-0">
             <div className="flex items-center gap-3">
               <span aria-hidden="true" className="h-px w-8 bg-[var(--accent)]" />
 
@@ -22,7 +22,7 @@ export function Contact() {
               </p>
             </div>
 
-            <h2 className="mt-6 max-w-3xl text-4xl font-semibold leading-[1.05] tracking-tight text-[var(--foreground)] sm:text-5xl lg:text-6xl">
+            <h2 className="mt-6 max-w-3xl break-words text-4xl font-semibold leading-[1.05] tracking-tight text-[var(--foreground)] sm:text-5xl lg:text-6xl">
               {contactData.title}
             </h2>
 
@@ -43,7 +43,7 @@ export function Contact() {
           </div>
 
           {/* Contact Links */}
-          <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-2">
+          <div className="min-w-0 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-2">
             {contactData.links.map((link) => {
               const isExternal = link.href.startsWith("http");
 

@@ -10,7 +10,7 @@ export function About() {
       className="border-t border-[var(--border)] py-20 sm:py-28 lg:py-32"
     >
       <div className="mx-auto max-w-6xl px-6">
-        <div className="grid items-center gap-12 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
           {/* Photo */}
           <div className="group relative mx-auto w-full max-w-xs sm:max-w-sm lg:mx-0">
             <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)]">
@@ -41,12 +41,12 @@ export function About() {
           </div>
 
           {/* Content */}
-          <div>
+          <div className="min-w-0">
             <p className="text-sm font-medium uppercase tracking-[0.2em] text-[var(--accent-light)]">
               {aboutData.eyebrow}
             </p>
 
-            <h2 className="mt-5 max-w-3xl text-3xl font-semibold leading-tight tracking-tight text-[var(--foreground)] sm:text-4xl lg:text-5xl">
+            <h2 className="mt-5 max-w-3xl break-words text-3xl font-semibold leading-tight tracking-tight text-[var(--foreground)] sm:text-4xl lg:text-5xl">
               {aboutData.title}
             </h2>
 
@@ -54,17 +54,17 @@ export function About() {
               {aboutData.description}
             </p>
 
-            <div className="mt-9 grid gap-3 sm:grid-cols-2">
+            <div className="mt-9 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {aboutData.details.map((detail) => (
                 <div
                   key={detail.label}
-                  className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--accent)]/30"
+                  className="min-w-0 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--accent)]/30"
                 >
                   <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-[var(--subtle)]">
                     {detail.label}
                   </p>
 
-                  <p className="mt-2 text-sm font-medium text-[var(--foreground)]">
+                  <p className="mt-2 break-words text-sm font-medium text-[var(--foreground)]">
                     {detail.value}
                   </p>
                 </div>

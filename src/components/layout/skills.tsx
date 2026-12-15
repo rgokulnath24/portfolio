@@ -13,30 +13,30 @@ export function Skills() {
             Skills & Technologies
           </p>
 
-          <h2 className="mt-5 text-3xl font-semibold tracking-tight text-[var(--foreground)] sm:text-4xl">
+          <h2 className="mt-5 break-words text-3xl font-semibold tracking-tight text-[var(--foreground)] sm:text-4xl">
             Tools I use to build digital products.
           </h2>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {skillsData.map((group) => {
             const Icon = group.icon;
 
             return (
               <div
                 key={group.category}
-                className="group relative overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--accent)]/40"
+                className="group relative min-w-0 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--accent)]/40"
               >
                 {/* Subtle glow */}
                 <div className="absolute -right-10 -top-10 h-24 w-24 rounded-full bg-[var(--accent)]/5 blur-2xl transition-opacity duration-300 group-hover:opacity-100" />
 
-                <div className="relative flex items-start justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--accent-light)]">
+                <div className="relative flex items-start justify-between gap-3">
+                  <div className="flex min-w-0 items-center gap-3">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--accent-light)]">
                       <Icon className="h-5 w-5" />
                     </div>
 
-                    <div>
+                    <div className="min-w-0">
                       <h3 className="text-sm font-semibold text-[var(--foreground)]">
                         {group.category}
                       </h3>
@@ -47,7 +47,7 @@ export function Skills() {
                     </div>
                   </div>
 
-                  <span className="text-xs text-[var(--subtle)]">
+                  <span className="shrink-0 text-xs text-[var(--subtle)]">
                     {String(group.skills.length).padStart(2, "0")}
                   </span>
                 </div>
@@ -59,10 +59,10 @@ export function Skills() {
                   {group.skills.map((skill) => (
                     <div
                       key={skill}
-                      className="flex items-center gap-2 text-sm text-[var(--muted)] transition-colors duration-200 hover:text-[var(--foreground)]"
+                      className="flex min-w-0 items-center gap-2 text-sm text-[var(--muted)] transition-colors duration-200 hover:text-[var(--foreground)]"
                     >
-                      <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]/60" />
-                      {skill}
+                      <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]/60" />
+                      <span className="min-w-0 break-words">{skill}</span>
                     </div>
                   ))}
                 </div>

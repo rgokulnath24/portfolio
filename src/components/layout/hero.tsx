@@ -1,4 +1,3 @@
-
 import {
   ArrowDown,
   ArrowUpRight,
@@ -33,10 +32,10 @@ export function Hero() {
       </div>
 
       <div className="relative mx-auto flex min-h-screen max-w-6xl items-center px-6 pb-20 pt-28 sm:pt-32">
-        <div className="grid w-full items-center gap-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
+        <div className="grid w-full grid-cols-1 items-center gap-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
 
           {/* Introduction */}
-          <div>
+          <div className="min-w-0">
             <div className="mb-6 flex items-center gap-3">
               <span
                 aria-hidden="true"
@@ -50,7 +49,7 @@ export function Hero() {
 
             <h1
               id="hero-heading"
-              className="max-w-4xl text-5xl font-semibold leading-[1.05] tracking-[-0.03em] text-[var(--foreground)] sm:text-6xl"
+              className="max-w-4xl break-words text-4xl font-semibold leading-[1.05] tracking-[-0.03em] text-[var(--foreground)] sm:text-5xl lg:text-6xl"
             >
               {heroData.title}
 
@@ -146,7 +145,7 @@ export function Hero() {
           </div>
 
           {/* Developer Profile Window */}
-          <div className="relative hidden lg:block">
+          <div className="relative hidden min-w-0 lg:block">
             <div
               aria-hidden="true"
               className="absolute -inset-8 rounded-full bg-[var(--accent)]/5 blur-3xl"
